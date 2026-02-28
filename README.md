@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BEAUTY — Premium Leisure Care
 
-## Getting Started
+A premium, futurism-inspired leisure care brand for the Gen Z spirit. This platform blends high-gloss "Black Chrome" aesthetics with high-performance skincare rituals.
 
-First, run the development server:
+## 🥤 The Aesthetic: Diet Coke "Black Chrome"
+The visual identity is modeled after the iconic Diet Coke can refined with a professional, darker "Gunmetal" silver polish.
+- **Shiny Metallic Silver**: High-gloss, reflective gradients that simulate polished metal.
+- **Bold Red Typography**: High-impact Coke Red (#73222a) for a striking, authoritative feel.
+- **Liquid Quadrilateral UI**: Custom fluid shapes that bridge the gap between science and art.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Key Features
+- **AI Beauty Assistant**: A personal ritual guide with a premium dark theme.
+- **XOXO Bundles**: Curated skincare sets (e.g., The Midnight Bloom, Chrome Glow).
+- **The Philosophy of CARE**: A dedicated section exploring our brand's manifesto.
+- **Admin Dashboard**: Internal tooling for managing orders and inventory (located in `/beauty-admin`).
+- **Ritual Quizzes**: Personalized logic to find your perfect care routine.
+
+## 🛠 Tech Stack
+- **Framework**: Next.js 15+ (App Router)
+- **Styling**: Tailwind CSS with custom Liquid Silver utilities.
+- **Animations**: Framer Motion for smooth, high-end transitions.
+- **Icons**: Lucide React.
+- **Database**: MongoDB Atlas with Mongoose.
+- **State Management**: React Context API for Cart, Wishlist, and Auth.
+
+## 🔒 Security & Privacy
+This repository is configured with security first:
+- **Environment Isolation**: Sensitive credentials (MongoDB URIs, JWT Secrets) are handled via environment variables and are **not** committed to the repository.
+- **Git Guardian**: `.gitignore` is strictly enforced to protect local `.env` files.
+- **Private Access**: This project is intended to be used in a **Private** repository to protect the intellectual property and unique design tokens.
+
+## 📦 Setup & Development
+
+### 1. Prerequisites
+- Node.js 18.x or higher
+- MongoDB Atlas account (or local MongoDB instance)
+
+### 2. Environment Configuration
+Create a `.env.local` file in the root directory:
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Install Dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 4. Run Locally
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Admin Panel
+The admin dashboard is a separate Next.js app located in `/beauty-admin`. To run it:
+```bash
+cd beauty-admin
+npm install
+npm run dev
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Created with intention. Curated for the futuristic standard.*

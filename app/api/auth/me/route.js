@@ -18,7 +18,7 @@ export async function GET() {
             return Response.json({ success: false, error: 'Not authenticated' }, { status: 401 });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         const user = await User.findById(decoded.userId).select('-password');
 
         if (!user) {

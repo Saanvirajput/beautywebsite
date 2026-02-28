@@ -10,7 +10,7 @@ async function checkStatus() {
 
     // 2. Check MongoDB
     console.log('\x1b[33m%s\x1b[0m', 'Checking Databases...');
-    const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://beautyforu89_db_user:DGtZmJUNedcJTsDf@beauty.lemar0p.mongodb.net/?appName=beauty';
+    const MONGODB_URI = process.env.MONGODB_URI;
 
     try {
         const conn = await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 });

@@ -27,7 +27,7 @@ export async function POST(request) {
         }
 
         // Create JWT token
-        const token = jwt.sign({ userId: user._id, email: user.email }, process.env.JWT_SECRET || 'fallback_secret', {
+        const token = jwt.sign({ userId: user._id, email: user.email }, process.env.JWT_SECRET, {
             expiresIn: '7d',
         });
 

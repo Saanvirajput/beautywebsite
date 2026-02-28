@@ -18,7 +18,7 @@ export async function GET() {
             return Response.json({ success: false, error: 'Not authenticated' }, { status: 401 });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         const orders = await Order.find({ customerEmail: decoded.email }).sort({ createdAt: -1 });
 
         return Response.json({ success: true, data: orders });
@@ -39,7 +39,7 @@ export async function POST(request) {
 
         if (token) {
             try {
-                const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+                const decoded = jwt.verify(token, process.env.JWT_SECRET);
                 customerEmail = decoded.email;
             } catch (err) {
                 // Token invalid, fallback to body email if provided

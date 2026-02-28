@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 
-const MONGODB_URI = 'mongodb+srv://beautyforu89_db_user:DGtZmJUNedcJTsDf@beauty.lemar0p.mongodb.net/?appName=beauty';
+const MONGODB_URI = process.env.MONGODB_URI;
+
+if (!MONGODB_URI) {
+    console.error("Please define the MONGODB_URI environment variable inside .env.local");
+    process.exit(1);
+}
 
 const ProductSchema = new mongoose.Schema({
     name: String,

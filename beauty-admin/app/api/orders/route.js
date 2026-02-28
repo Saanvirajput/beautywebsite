@@ -30,7 +30,7 @@ export async function POST(request) {
 
         if (token) {
             try {
-                const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+                const decoded = jwt.verify(token, process.env.JWT_SECRET);
                 customerEmail = decoded.email;
             } catch (err) {
                 // Token invalid, fallback to body email if provided

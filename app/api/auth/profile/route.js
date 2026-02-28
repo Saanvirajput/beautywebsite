@@ -18,7 +18,7 @@ export async function PATCH(request) {
             return Response.json({ success: false, error: 'Not authenticated' }, { status: 401 });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         const body = await request.json();
 
         // Prevent updating email/password through this generic route for security
