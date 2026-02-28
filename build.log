@@ -1,0 +1,51 @@
+
+> beautyweb@0.1.0 build
+> next build
+
+   ▲ Next.js 15.1.7
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+ ⨯ ESLint: Package subpath './config' is not defined by "exports" in /home/raven/beautyweb/node_modules/eslint/package.json imported from /home/raven/beautyweb/eslint.config.mjs
+   Collecting page data ...
+   Generating static pages (0/23) ...
+   Generating static pages (5/23) 
+   Generating static pages (11/23) 
+   Generating static pages (17/23) 
+ ✓ Generating static pages (23/23)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    9.22 kB         154 kB
+├ ○ /_not-found                          979 B           106 kB
+├ ○ /about                               1.85 kB         143 kB
+├ ○ /account                             4.3 kB          150 kB
+├ ○ /admin                               6.23 kB         148 kB
+├ ƒ /api/auth/login                      153 B           105 kB
+├ ƒ /api/auth/logout                     153 B           105 kB
+├ ƒ /api/auth/me                         153 B           105 kB
+├ ƒ /api/auth/signup                     153 B           105 kB
+├ ƒ /api/orders                          153 B           105 kB
+├ ƒ /api/products                        153 B           105 kB
+├ ƒ /api/products/[id]                   153 B           105 kB
+├ ○ /cart                                5.56 kB         151 kB
+├ ○ /contact                             2.72 kB         144 kB
+├ ○ /login                               2.66 kB         148 kB
+├ ○ /privacy                             1.06 kB         143 kB
+├ ○ /refund                              1.05 kB         143 kB
+├ ○ /shipping                            1.05 kB         143 kB
+├ ○ /shop                                2.1 kB          147 kB
+├ ○ /signup                              2.79 kB         148 kB
+└ ○ /terms                               1.06 kB         143 kB
++ First Load JS shared by all            105 kB
+  ├ chunks/4bd1b696-927b5d87d2664d33.js  52.9 kB
+  ├ chunks/517-96c55c7a58de6b84.js       50.5 kB
+  └ other shared chunks (total)          1.91 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
