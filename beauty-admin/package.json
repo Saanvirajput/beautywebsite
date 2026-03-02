@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/status-check.js && next dev -p 3001",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3001",
     "lint": "eslint"
   },
   "dependencies": {
@@ -17,8 +17,8 @@
     "lucide-react": "^0.575.0",
     "mongoose": "^9.2.3",
     "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {

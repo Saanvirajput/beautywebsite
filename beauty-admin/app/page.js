@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import WavyBackground from '@/components/WavyBackground';
 import {
     BarChart3,
     Package,
@@ -186,7 +187,8 @@ export default function AdminPage() {
     });
 
     return (
-        <div className="min-h-screen liquid-silver flex flex-col md:flex-row">
+        <div className="min-h-screen flex flex-col md:flex-row relative">
+            <WavyBackground />
             {/* Sidebar */}
             <aside className="w-full md:w-72 chrome-surface text-foreground md:h-screen sticky top-0 md:pt-12 z-20 border-r border-white/40">
                 <div className="px-10 mb-20">

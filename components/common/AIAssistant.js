@@ -7,7 +7,7 @@ import { MessageSquare, X, Send, Sparkles, Bot } from 'lucide-react';
 export default function AIAssistant() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
-        { role: 'assistant', content: "Hello! I'm your AI Beauty Guide. Need help picking the perfect ritual? Just ask!" }
+        { role: 'assistant', content: "Hello! I'm your Beauty Guide. How can I help you refine your ritual today?" }
     ]);
     const [input, setInput] = useState('');
     const [isTyping, setIsTyping] = useState(false);
@@ -23,12 +23,12 @@ export default function AIAssistant() {
 
         // Simulated AI response based on theme
         setTimeout(() => {
-            let response = "Based on our current 'Diet Coke' inspired collection, I highly recommend our high-contrast Serum V.01 for that polished silver glow.";
+            let response = "Based on our current editorial collection, I highly recommend our Silk Serum for that refined, glowing finish.";
 
             if (input.toLowerCase().includes('oily')) {
-                response = "For oily skin types, our matte-formulated rituals in the Best Sellers collection are perfect.";
+                response = "For oily skin types, our matte-formulated rituals in our collection are perfect for managing shine while maintaining health.";
             } else if (input.toLowerCase().includes('dry')) {
-                response = "Dry skin requires deep hydration. Our Radiant Silver Moisturizer is designed for maximum sheen and moisture.";
+                response = "Dry skin requires deep hydration. Our Radiant Glow Moisturizer is designed for intense moisture and a supple feel.";
             }
 
             setMessages(prev => [...prev, { role: 'assistant', content: response }]);
@@ -41,24 +41,23 @@ export default function AIAssistant() {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, y: 50, scale: 0.9, rotate: 2 }}
-                        animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-                        exit={{ opacity: 0, y: 50, scale: 0.9, rotate: -2 }}
-                        className="absolute bottom-24 right-0 w-[350px] md:w-[400px] h-[550px] bg-[#0c0c0c]/95 backdrop-blur-2xl border border-white/10 shadow-[-20px_40px_100px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden liquid-quad"
+                        initial={{ opacity: 0, y: 50, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 50, scale: 0.95 }}
+                        className="absolute bottom-24 right-0 w-[350px] md:w-[400px] h-[550px] bg-white/95 backdrop-blur-2xl border border-primary/5 shadow-2xl flex flex-col overflow-hidden mrucha-bubbly"
                     >
                         {/* Chat Header */}
-                        <div className="p-8 bg-zinc-900 text-white flex justify-between items-center relative overflow-hidden border-b border-white/5">
-                            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.05)_0%,_transparent_70%)]"></div>
+                        <div className="p-8 bg-background text-primary flex justify-between items-center relative overflow-hidden border-b border-primary/5">
                             <div className="flex items-center gap-4 relative z-10">
-                                <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center border border-white/10">
+                                <div className="w-10 h-10 bg-accent-blush/20 rounded-full flex items-center justify-center border border-primary/5">
                                     <Bot size={20} className="text-primary" />
                                 </div>
                                 <div>
-                                    <h4 className="text-sm font-black uppercase tracking-tighter italic">AI Beauty Guide</h4>
-                                    <p className="text-[10px] opacity-40 uppercase font-black italic tracking-widest">Active Protocol</p>
+                                    <h4 className="text-sm font-heading text-primary italic">Beauty Guide</h4>
+                                    <p className="text-[10px] text-primary/40 uppercase font-bold tracking-[0.2em]">Active Guide</p>
                                 </div>
                             </div>
-                            <button onClick={() => setIsOpen(false)} className="hover:rotate-90 transition-transform relative z-10 opacity-60 hover:opacity-100">
+                            <button onClick={() => setIsOpen(false)} className="text-primary/40 hover:text-primary transition-colors relative z-10">
                                 <X size={24} />
                             </button>
                         </div>
@@ -72,18 +71,18 @@ export default function AIAssistant() {
                                     animate={{ opacity: 1, x: 0 }}
                                     className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
                                 >
-                                    <div className={`max-w-[85%] p-6 ${m.role === 'user' ? 'bg-primary text-white liquid-quad rounded-tr-none shadow-lg' : 'bg-white/5 border border-white/10 text-white/90 liquid-quad rounded-tl-none'} text-sm font-bold leading-relaxed italic`}>
+                                    <div className={`max-w-[85%] p-5 ${m.role === 'user' ? 'bg-primary text-white shadow-md' : 'bg-accent-blush/10 border border-primary/5 text-primary'} text-xs font-medium leading-relaxed mrucha-bubbly`}>
                                         {m.content}
                                     </div>
                                 </motion.div>
                             ))}
                             {isTyping && (
                                 <div className="flex justify-start">
-                                    <div className="bg-white/5 p-6 liquid-quad rounded-tl-none border border-white/10">
+                                    <div className="bg-accent-blush/10 p-5 mrucha-bubbly border border-primary/5">
                                         <motion.div animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1 }} className="flex gap-1">
-                                            <div className="w-2 h-2 bg-primary rounded-full"></div>
-                                            <div className="w-2 h-2 bg-primary rounded-full"></div>
-                                            <div className="w-2 h-2 bg-primary rounded-full"></div>
+                                            <div className="w-1.5 h-1.5 bg-primary/40 rounded-full"></div>
+                                            <div className="w-1.5 h-1.5 bg-primary/40 rounded-full"></div>
+                                            <div className="w-1.5 h-1.5 bg-primary/40 rounded-full"></div>
                                         </motion.div>
                                     </div>
                                 </div>
@@ -91,15 +90,15 @@ export default function AIAssistant() {
                         </div>
 
                         {/* Input Area */}
-                        <form onSubmit={handleSend} className="p-6 border-t border-white/5 flex gap-4 bg-black/40">
+                        <form onSubmit={handleSend} className="p-4 border-t border-primary/5 flex gap-3 bg-bg-soft/10 items-center">
                             <input
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                placeholder="Ask about rituals..."
-                                className="flex-grow bg-white/5 border border-white/10 p-4 text-sm font-black italic outline-none focus:border-primary liquid-quad transition-all text-white placeholder:text-white/20"
+                                placeholder="How can we help you today?"
+                                className="flex-1 min-w-0 bg-white border border-primary/10 p-4 text-xs font-medium outline-none focus:border-primary mrucha-bubbly transition-all text-primary placeholder:text-primary/30"
                             />
-                            <button type="submit" className="w-12 h-12 bg-primary text-white flex items-center justify-center liquid-quad hover:scale-105 active:scale-95 transition-all shadow-lg">
+                            <button type="submit" className="w-12 h-12 flex-shrink-0 bg-primary text-white flex items-center justify-center mrucha-bubbly hover:scale-105 active:scale-95 transition-all shadow-lg">
                                 <Send size={18} />
                             </button>
                         </form>
@@ -109,14 +108,14 @@ export default function AIAssistant() {
 
             {/* Float Button */}
             <motion.button
-                whileHover={{ scale: 1.1, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-16 h-16 bg-zinc-900 text-white rounded-full flex items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.5)] liquid-quad group border border-white/10"
+                className="w-16 h-16 bg-white text-primary flex items-center justify-center shadow-2xl mrucha-bubbly group border border-primary/5 relative z-[101]"
             >
                 {isOpen ? <X size={28} /> : <MessageSquare size={28} className="group-hover:rotate-12 transition-transform text-primary" />}
                 {!isOpen && (
-                    <span className="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-black px-2 py-1 liquid-quad shadow-xl">AI</span>
+                    <span className="absolute -top-1 -right-1 bg-primary text-white text-[8px] font-bold px-2 py-1 mrucha-bubbly shadow-xl">AI</span>
                 )}
             </motion.button>
         </div>

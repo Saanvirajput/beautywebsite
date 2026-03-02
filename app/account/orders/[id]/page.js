@@ -1,14 +1,12 @@
 'use client';
 
-import { useEffect, useState, use } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Package, Truck, CheckCircle2, ChevronLeft, Loader2, AlertCircle } from 'lucide-react';
 import Link from 'next/link';
 
 export default function OrderTrackingPage({ params }) {
-    // React 19 / Next 15 unwrapping
-    const resolvedParams = use(params);
-    const { id } = resolvedParams;
+    const { id } = params;
 
     const [order, setOrder] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -36,18 +34,18 @@ export default function OrderTrackingPage({ params }) {
 
     if (loading) return (
         <div className="bg-background min-h-screen pt-48 flex items-center justify-center">
-            <p className="text-primary text-xs uppercase font-black tracking-widest animate-pulse flex items-center gap-4">
-                <Loader2 className="animate-spin" /> Locating Protocol...
+            <p className="text-primary/40 text-[10px] uppercase font-bold tracking-[0.4em] animate-pulse flex items-center gap-4">
+                <Loader2 className="animate-spin" size={16} /> Authenticating Ritual Status...
             </p>
         </div>
     );
 
     if (error || !order) return (
         <div className="bg-background min-h-screen pt-48 flex flex-col items-center justify-center px-6 text-center">
-            <AlertCircle size={64} className="text-primary opacity-20 mb-8" />
-            <p className="text-foreground text-2xl uppercase tracking-widest font-black italic mb-8">Signal Lost.</p>
-            <p className="text-secondary text-xs tracking-[0.4em] uppercase mb-12">{error || 'Order not found'}</p>
-            <Link href="/account" className="bg-primary text-white px-12 py-5 text-[10px] uppercase font-black tracking-[0.4em] transform hover:scale-105 transition-all">
+            <AlertCircle size={48} className="text-primary/10 mb-8" />
+            <h2 className="text-4xl md:text-6xl font-heading text-primary mb-8 italic">Ritual not found.</h2>
+            <p className="text-primary/40 text-[10px] uppercase tracking-[0.3em] mb-12 font-bold">{error || 'Order Protocol Missing'}</p>
+            <Link href="/account" className="btn-mrucha px-10 py-4 uppercase text-[10px] tracking-[0.2em] font-bold">
                 Return to Base
             </Link>
         </div>
@@ -61,8 +59,8 @@ export default function OrderTrackingPage({ params }) {
 
     const getIcon = (status, isActive, isPast) => {
         const props = {
-            size: 24,
-            className: isActive || isPast ? "text-white" : "text-primary/40 group-hover:text-primary transition-colors"
+            size: 20,
+            className: isActive || isPast ? "text-white" : "text-primary/30 group-hover:text-primary transition-colors"
         };
         switch (status) {
             case 'Pending': return <Package {...props} />;
@@ -74,44 +72,44 @@ export default function OrderTrackingPage({ params }) {
     };
 
     return (
-        <div className="liquid-silver min-h-screen pt-48 pb-48 px-6 text-foreground">
+        <div className="bg-background min-h-screen pt-48 pb-48 px-6 text-primary">
             <div className="container-custom max-w-4xl mx-auto relative z-10">
 
-                <Link href="/account" className="inline-flex items-center gap-4 text-xs font-black uppercase tracking-[0.4em] text-secondary hover:text-primary transition-colors mb-16 group italic">
+                <Link href="/account" className="inline-flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.3em] text-primary/40 hover:text-primary transition-colors mb-16 group italic">
                     <ChevronLeft size={16} className="group-hover:-translate-x-2 transition-transform" /> Back to History
                 </Link>
 
                 <header className="mb-20">
-                    <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter italic leading-none mb-4">
-                        <span className="coke-typography">Live Track.</span>
+                    <h1 className="text-5xl md:text-7xl font-heading text-primary mb-6 italic leading-none">
+                        Live <span className="italic">Track.</span>
                     </h1>
-                    <div className="flex flex-col md:flex-row gap-4 md:items-center text-sm uppercase tracking-[0.3em] font-bold text-foreground/60 italic">
-                        <span>Order No. <span className="text-primary">{order._id}</span></span>
-                        <span className="hidden md:block text-primary/30">•</span>
-                        <span>Placed {new Date(order.createdAt).toLocaleDateString()}</span>
+                    <div className="flex flex-col md:flex-row gap-4 md:items-center text-[10px] uppercase tracking-[0.2em] font-bold text-primary/40 italic">
+                        <span>Identifier: <span className="text-primary font-bold">{order._id.slice(-8)}</span></span>
+                        <span className="hidden md:block text-primary/10">•</span>
+                        <span>Ritual Commenced {new Date(order.createdAt).toLocaleDateString()}</span>
                     </div>
                 </header>
 
                 {/* Tracking UI */}
-                <div className="chrome-surface border border-white/20 p-12 md:p-24 shadow-2xl liquid-quad mb-24 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-3xl -mr-32 -mt-32 rounded-full"></div>
+                <div className="bg-white border border-primary/5 p-12 md:p-24 shadow-2xl mrucha-bubbly mb-24 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-accent-blush/10 blur-3xl -mr-32 -mt-32 rounded-full"></div>
 
                     {isCancelled ? (
                         <div className="text-center py-12">
-                            <h2 className="text-4xl font-black text-primary uppercase tracking-tighter italic mb-4">Protocol Terminated.</h2>
-                            <p className="text-xs uppercase tracking-[0.4em] text-secondary">This order has been cancelled.</p>
+                            <h2 className="text-3xl font-heading text-primary mb-4 italic">Protocol Terminated.</h2>
+                            <p className="text-[10px] uppercase tracking-[0.3em] text-primary/40 font-bold">This ritual has been cancelled.</p>
                         </div>
                     ) : (
                         <div className="relative">
                             {/* Track Background */}
-                            <div className="absolute left-10 md:left-1/2 top-0 bottom-0 w-1 bg-white/5 md:-translate-x-1/2"></div>
+                            <div className="absolute left-10 md:left-1/2 top-0 bottom-0 w-[1px] bg-primary/5 md:-translate-x-1/2"></div>
 
                             {/* Active Track */}
                             <motion.div
                                 initial={{ height: 0 }}
                                 animate={{ height: `${(currentIndex / (statuses.length - 1)) * 100}%` }}
-                                transition={{ duration: 1, ease: 'easeInOut' }}
-                                className="absolute left-10 md:left-1/2 top-0 w-1 bg-primary md:-translate-x-1/2 origin-top shadow-[0_0_15px_rgba(254,0,26,0.6)]"
+                                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+                                className="absolute left-10 md:left-1/2 top-0 w-[1px] bg-primary md:-translate-x-1/2 origin-top"
                             />
 
                             <div className="space-y-24 relative">
@@ -121,14 +119,14 @@ export default function OrderTrackingPage({ params }) {
                                     const isFuture = idx > currentIndex;
 
                                     return (
-                                        <div key={status} className={`flex flex-col md:flex-row items-start md:items-center gap-8 ${isFuture ? 'opacity-40' : 'opacity-100'} transition-opacity duration-500`}>
+                                        <div key={status} className={`flex flex-col md:flex-row items-start md:items-center gap-8 ${isFuture ? 'opacity-30' : 'opacity-100'} transition-opacity duration-700`}>
                                             {/* Mobile layout offset */}
                                             <div className="flex-1 md:text-right md:order-1 order-2 pl-24 md:pl-0">
-                                                <h3 className={`text-2xl font-black uppercase tracking-widest italic ${isActive ? 'text-primary' : 'text-foreground'}`}>
+                                                <h3 className={`text-2xl font-heading italic ${isActive ? 'text-primary' : 'text-primary/60'}`}>
                                                     {status}
                                                 </h3>
-                                                {isActive && <p className="text-[10px] mt-2 text-secondary uppercase tracking-[0.3em] font-bold">Current Phase Active</p>}
-                                                {isPast && <p className="text-[10px] mt-2 text-foreground/40 uppercase tracking-[0.3em] font-bold">Phase Complete</p>}
+                                                {isActive && <p className="text-[9px] mt-2 text-primary/40 uppercase tracking-[0.2em] font-bold">Phase Active</p>}
+                                                {isPast && <p className="text-[9px] mt-2 text-primary/20 uppercase tracking-[0.2em] font-bold">Complete</p>}
                                             </div>
 
                                             {/* Icon Node */}
@@ -137,20 +135,19 @@ export default function OrderTrackingPage({ params }) {
                                                     initial={false}
                                                     animate={{
                                                         scale: isActive ? 1.2 : 1,
-                                                        backgroundColor: isPast || isActive ? '#fe001a' : '#0a0a0a',
-                                                        borderColor: isActive ? '#fe001a' : 'rgba(255,255,255,0.1)'
+                                                        backgroundColor: isPast || isActive ? '#5b0e2d' : '#ffffff',
+                                                        borderColor: isActive ? '#5b0e2d' : 'rgba(91, 14, 45, 0.05)'
                                                     }}
-                                                    className={`w-20 h-20 rounded-full border-4 flex items-center justify-center z-10 shadow-xl group transition-colors`}
+                                                    className={`w-20 h-20 rounded-full border flex items-center justify-center z-10 shadow-lg group transition-colors mrucha-bubbly`}
                                                 >
                                                     {getIcon(status, isActive, isPast)}
                                                 </motion.div>
                                             </div>
 
                                             <div className="flex-1 md:order-3">
-                                                {/* Description placeholder, can add timestamps if schema supports it */}
-                                                {isActive && status === 'Pending' && <p className="text-xs uppercase tracking-[0.2em] font-bold text-foreground/60 pl-24 md:pl-0 italic">Awaiting transmission...</p>}
-                                                {isActive && status === 'Processing' && <p className="text-xs uppercase tracking-[0.2em] font-bold text-foreground/60 pl-24 md:pl-0 italic">Compiling ritual parameters...</p>}
-                                                {isActive && status === 'Shipped' && <p className="text-xs uppercase tracking-[0.2em] font-bold text-foreground/60 pl-24 md:pl-0 italic">In transit to coordinates...</p>}
+                                                {isActive && status === 'Pending' && <p className="text-[11px] font-medium text-primary/40 pl-24 md:pl-0 italic">Preparing your ritual parameters...</p>}
+                                                {isActive && status === 'Processing' && <p className="text-[11px] font-medium text-primary/40 pl-24 md:pl-0 italic">Crafting with curated care...</p>}
+                                                {isActive && status === 'Shipped' && <p className="text-[11px] font-medium text-primary/40 pl-24 md:pl-0 italic">En route to your coordinates...</p>}
                                             </div>
                                         </div>
                                     );
@@ -161,16 +158,16 @@ export default function OrderTrackingPage({ params }) {
                 </div>
 
                 {/* Order Summary Details */}
-                <div className="glass-panel p-10 liquid-quad border border-white/10">
-                    <h3 className="text-xl font-black uppercase tracking-widest italic mb-8 border-b border-white/10 pb-4">Manifest</h3>
+                <div className="bg-white p-12 mrucha-bubbly border border-primary/5 shadow-xl">
+                    <h3 className="text-xl font-heading text-primary italic mb-10 border-b border-primary/5 pb-6">Manifest.</h3>
                     <div className="space-y-6">
                         {order.items.map(item => (
-                            <div key={item._id} className="flex justify-between items-center text-sm font-bold uppercase tracking-widest">
-                                <span>{item.quantity}x <span className="text-secondary italic ml-2">{item.name}</span></span>
-                                <span>₹{(item.price * item.quantity).toFixed(2)}</span>
+                            <div key={item._id} className="flex justify-between items-center text-sm font-medium">
+                                <span className="text-primary/60">{item.quantity}x <span className="text-primary font-bold ml-2">{item.name}</span></span>
+                                <span className="text-primary font-heading italic text-lg">₹{(item.price * item.quantity).toFixed(2)}</span>
                             </div>
                         ))}
-                        <div className="pt-6 border-t border-primary/20 flex justify-between items-center text-lg font-black uppercase tracking-widest italic text-primary">
+                        <div className="pt-8 border-t border-primary/5 flex justify-between items-center text-2xl font-heading italic text-primary">
                             <span>Total Secured</span>
                             <span>₹{order.totalAmount.toFixed(2)}</span>
                         </div>

@@ -1,4 +1,4 @@
-import { Inter, Bodoni_Moda, Kanit } from "next/font/google";
+import { Inter, Asul } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -6,27 +6,21 @@ const inter = Inter({
   variable: "--font-sans",
 });
 
-const bodoni = Bodoni_Moda({
+const asul = Asul({
   subsets: ["latin"],
-  variable: "--font-brand-serif",
-});
-
-const kanit = Kanit({
-  subsets: ["latin"],
-  weight: ['400', '700', '900'],
-  style: ['italic', 'normal'],
-  variable: "--font-brand-sans",
+  weight: ['400', '700'],
+  variable: "--font-heading",
 });
 
 export const metadata = {
   title: "BEAUTY | ADMIN COMMAND CENTER",
-  description: "Core management portal for Precise Beauty Collective",
+  description: "Core management portal for Beauty",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
-      <body className={`${inter.variable} ${bodoni.variable} ${kanit.variable} antialiased font-sans`}>
+      <body className={`${inter.variable} ${asul.variable} antialiased font-sans`}>
         {children}
       </body>
     </html>

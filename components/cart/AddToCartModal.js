@@ -39,42 +39,44 @@ const AddToCartModal = () => {
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.9, y: 20 }}
                             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                            className="w-full max-w-lg chrome-surface border border-primary/20 shadow-[0_40px_100px_rgba(254,0,26,0.3)] overflow-hidden liquid-quad pointer-events-auto"
+                            className="w-full max-w-lg bg-white border border-primary/5 shadow-2xl overflow-hidden mrucha-bubbly pointer-events-auto"
                         >
-                            <div className="p-8 md:p-12">
+                            <div className="p-8 md:p-12 relative">
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-accent-blush/10 blur-3xl -mr-16 -mt-16 rounded-full"></div>
+
                                 {/* Header */}
-                                <div className="flex items-center justify-between mb-8">
-                                    <h3 className="coke-typography text-xl md:text-2xl text-foreground uppercase italic leading-none">Added to Bag!</h3>
-                                    <button onClick={closeModal} className="text-[#C7C7D1] hover:text-white transition-colors">
-                                        <X size={24} strokeWidth={3} />
+                                <div className="flex items-center justify-between mb-8 relative z-10">
+                                    <h3 className="text-2xl md:text-3xl font-heading text-primary italic leading-none">Added to <span className="italic">Ritual.</span></h3>
+                                    <button onClick={closeModal} className="text-primary/20 hover:text-primary transition-colors">
+                                        <X size={24} />
                                     </button>
                                 </div>
 
                                 {/* Added Item */}
-                                <div className="flex gap-8 items-center mb-10 glass-panel p-6 border border-white/5 relative overflow-hidden group liquid-quad">
-                                    <div className="w-24 h-24 flex-shrink-0 relative overflow-hidden liquid-quad">
-                                        <PlaceholderMedia number="1" aspectRatio="aspect-square" className="brightness-90 group-hover:brightness-100 transition-all" />
+                                <div className="flex gap-8 items-center mb-10 bg-bg-soft/5 p-6 border border-primary/5 relative overflow-hidden group mrucha-bubbly">
+                                    <div className="w-24 h-24 flex-shrink-0 relative overflow-hidden mrucha-bubbly border border-primary/5">
+                                        <PlaceholderMedia number="1" aspectRatio="aspect-square" className="group-hover:scale-110 transition-transform duration-[2s]" />
                                     </div>
                                     <div className="flex-grow">
-                                        <h4 className="coke-typography text-lg md:text-xl text-foreground uppercase mb-1 italic leading-none">{lastAddedItem?.name}</h4>
-                                        <p className="diet-typography text-lg font-bold text-primary italic">₹{lastAddedItem?.price}</p>
-                                        <p className="diet-typography text-[10px] mt-2 font-normal tracking-widest uppercase opacity-40 italic">Qty: 1</p>
+                                        <h4 className="text-lg md:text-xl font-heading text-primary mb-1 italic leading-none">{lastAddedItem?.name}</h4>
+                                        <p className="text-primary/60 font-bold text-lg">₹{lastAddedItem?.price}</p>
+                                        <p className="text-[10px] mt-2 font-bold tracking-[0.2em] uppercase text-primary/30">Quantity: 1</p>
                                     </div>
                                 </div>
 
-                                {/* Free Gift Progress */}
-                                <div className="mb-10 p-6 bg-primary/5 border border-primary/20 relative liquid-quad">
-                                    <p className="diet-typography text-xs font-bold uppercase tracking-widest mb-4 italic text-center">
+                                {/* Complimentary Gift Progress */}
+                                <div className="mb-10 p-6 bg-accent-blush/5 border border-primary/5 relative mrucha-bubbly">
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.3em] mb-4 text-center text-primary/60">
                                         {remaining > 0
-                                            ? `Protocol: ₹${remaining.toFixed(2)} to unlock Free Gift`
-                                            : "Protocol: Free Gift Unlocked! ✨"}
+                                            ? `Secure ₹${remaining.toFixed(2)} more for a Complimentary Gift`
+                                            : "Complimentary Gift Unlocked ✨"}
                                     </p>
-                                    <div className="h-[4px] w-full bg-white/10 relative overflow-hidden rounded-full">
+                                    <div className="h-[2px] w-full bg-primary/5 relative overflow-hidden rounded-full">
                                         <motion.div
                                             initial={{ width: 0 }}
                                             animate={{ width: `${progress}%` }}
-                                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                                            className="absolute inset-y-0 left-0 bg-primary shadow-[0_0_20px_var(--primary)]"
+                                            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+                                            className="absolute inset-y-0 left-0 bg-primary"
                                         />
                                     </div>
                                 </div>
@@ -84,32 +86,32 @@ const AddToCartModal = () => {
                                     <Link
                                         href="/cart"
                                         onClick={closeModal}
-                                        className="flex items-center justify-center py-4 bg-transparent border border-white/20 text-foreground text-[10px] uppercase tracking-[0.3em] font-black hover:border-primary transition-all italic liquid-quad"
+                                        className="flex items-center justify-center py-4 bg-white border border-primary/10 text-primary text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-bg-soft transition-all mrucha-bubbly"
                                     >
                                         View Bag ({cartCount})
                                     </Link>
                                     <Link
                                         href="/checkout"
                                         onClick={closeModal}
-                                        className="flex items-center justify-center py-4 bg-primary text-white text-[10px] uppercase tracking-[0.3em] font-black hover:bg-black transition-all italic shadow-xl liquid-quad"
+                                        className="btn-mrucha flex items-center justify-center py-4 text-[10px] uppercase tracking-[0.2em] font-bold"
                                     >
                                         Checkout Now
                                     </Link>
                                 </div>
 
                                 {/* Recommendations */}
-                                <div className="border-t border-white/5 pt-8">
-                                    <h5 className="diet-typography text-[10px] font-bold uppercase tracking-[0.4em] mb-8 italic text-primary">Discover More</h5>
+                                <div className="border-t border-primary/5 pt-8">
+                                    <h5 className="text-[10px] font-bold uppercase tracking-[0.3em] mb-8 text-primary/40">Synchronize With</h5>
                                     <div className="grid grid-cols-2 gap-6">
                                         {[2, 3].map((i) => (
                                             <div key={i} className="group relative">
-                                                <div className="aspect-[3/4] chrome-surface mb-3 border border-white/10 overflow-hidden relative liquid-quad">
-                                                    <PlaceholderMedia number={i} aspectRatio="aspect-[3/4]" className="group-hover:scale-110 transition-transform duration-[2s] brightness-75 group-hover:brightness-100" />
-                                                    <button className="absolute inset-x-0 bottom-0 py-2 bg-primary text-white text-[8px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
+                                                <div className="aspect-[3/4] bg-bg-soft/5 mb-4 border border-primary/5 overflow-hidden relative mrucha-bubbly">
+                                                    <PlaceholderMedia number={i} aspectRatio="aspect-[3/4]" className="group-hover:scale-110 transition-transform duration-[2s] brightness-95 group-hover:brightness-100" />
+                                                    <button className="absolute inset-x-0 bottom-0 py-3 bg-primary text-white text-[8px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
                                                         + QUICK ADD
                                                     </button>
                                                 </div>
-                                                <p className="coke-typography text-[9px] text-foreground uppercase tracking-widest leading-tight truncate italic">Serum V.0{i}</p>
+                                                <p className="text-[9px] font-bold text-primary uppercase tracking-[0.1em] leading-tight truncate">Radiant Glow V.0{i}</p>
                                             </div>
                                         ))}
                                     </div>

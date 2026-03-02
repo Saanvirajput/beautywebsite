@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { motion } from 'framer-motion';
-import { Package, MapPin, CreditCard, ChevronRight, ShoppingBag, Clock } from 'lucide-react';
+import { Package, MapPin, CreditCard, ChevronRight, ShoppingBag, Clock, Phone } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AccountPage() {
@@ -75,26 +75,26 @@ export default function AccountPage() {
     };
 
     if (loading) return (
-        <div className="bg-background min-h-screen pt-32 flex items-center justify-center">
-            <p className="text-primary text-xs uppercase font-black tracking-widest animate-pulse">Synchronizing Identity...</p>
+        <div className="bg-background min-h-screen pt-48 flex items-center justify-center">
+            <p className="text-primary/40 text-[10px] uppercase font-bold tracking-[0.4em] animate-pulse">Synchronizing Identity...</p>
         </div>
     );
 
     if (!user) return null;
 
     return (
-        <div className="bg-background min-h-screen pt-32 pb-48 px-6">
+        <div className="bg-background min-h-screen pt-48 pb-48 px-6 text-primary">
             <div className="container-custom">
                 {/* Header */}
-                <header className="mb-24 flex flex-col md:flex-row justify-between items-end gap-12 border-b border-primary/10 pb-16">
+                <header className="mb-32 flex flex-col md:flex-row justify-between items-end gap-12 border-b border-primary/5 pb-20">
                     <div>
-                        <span className="text-xs uppercase tracking-[0.5em] text-brand-oliveDark mb-6 block font-black">Member Profile</span>
-                        <h1 className="text-7xl md:text-9xl font-black text-foreground uppercase tracking-tighter italic leading-tight font-elegant">
-                            Welcome, <br /> <span className="text-primary">{user.name.split(' ')[0]}.</span>
+                        <span className="text-[10px] uppercase tracking-[0.4em] text-primary/40 mb-6 block font-bold">Member Profile</span>
+                        <h1 className="text-6xl md:text-9xl font-heading text-primary leading-none italic">
+                            Welcome, <br /> <span className="italic">{user.name.split(' ')[0]}.</span>
                         </h1>
                     </div>
                     <div className="flex gap-6">
-                        <button onClick={logout} className="text-xs uppercase font-black tracking-[0.4em] text-secondary border-b-2 border-primary/20 pb-2 hover:text-primary hover:border-primary transition-all">
+                        <button onClick={logout} className="text-[10px] uppercase font-bold tracking-[0.3em] text-primary/40 border-b border-primary/10 pb-2 hover:text-primary hover:border-primary transition-all">
                             Terminate Session
                         </button>
                     </div>
@@ -104,38 +104,38 @@ export default function AccountPage() {
                     {/* Main Stats/History */}
                     <div className="lg:col-span-2 space-y-24">
                         {/* Summary Cards */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="bg-background p-12 border border-primary/10 hover:border-primary/40 transition-all group rounded-[8px]"
+                                className="bg-white p-12 border border-primary/5 hover:shadow-xl transition-all group mrucha-bubbly shadow-sm"
                             >
-                                <div className="text-primary/20 mb-8 transition-colors group-hover:text-primary"><Package size={48} /></div>
-                                <p className="text-5xl font-black text-foreground italic tracking-tighter mb-2">{orders.length}</p>
-                                <p className="text-xs uppercase tracking-[0.3em] text-secondary font-black opacity-60 italic">Orders Placed</p>
+                                <div className="text-primary/10 mb-8 transition-colors group-hover:text-primary/30"><Package size={40} /></div>
+                                <p className="text-6xl font-heading text-primary mb-2">{orders.length}</p>
+                                <p className="text-[10px] uppercase tracking-[0.3em] text-primary/40 font-bold italic">Orders Placed</p>
                             </motion.div>
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.1 }}
-                                className="bg-background p-12 border border-primary/10 hover:border-brand-oliveDark/40 transition-all group rounded-[8px]"
+                                className="bg-white p-12 border border-primary/5 hover:shadow-xl transition-all group mrucha-bubbly shadow-sm"
                             >
-                                <div className="text-primary/20 mb-8 transition-colors group-hover:text-brand-oliveDark"><Clock size={48} /></div>
-                                <p className="text-5xl font-black text-foreground italic tracking-tighter mb-2">Active</p>
-                                <p className="text-xs uppercase tracking-[0.3em] text-secondary font-black opacity-60 italic">Subscription Status</p>
+                                <div className="text-primary/10 mb-8 transition-colors group-hover:text-primary/30"><Clock size={40} /></div>
+                                <p className="text-6xl font-heading text-primary mb-2 italic">Active</p>
+                                <p className="text-[10px] uppercase tracking-[0.3em] text-primary/40 font-bold italic">Subscription Status</p>
                             </motion.div>
                         </div>
 
                         {/* Recent Orders */}
                         <div>
                             <div className="flex justify-between items-end mb-12">
-                                <h2 className="text-3xl font-black text-white uppercase tracking-tighter italic leading-none">Order History.</h2>
-                                <span className="text-[10px] uppercase tracking-[0.4em] text-[#00F5D4] font-black italic">Recent Activities</span>
+                                <h2 className="text-3xl font-heading text-primary italic leading-none">Order History.</h2>
+                                <span className="text-[10px] uppercase tracking-[0.3em] text-primary/30 font-bold italic">Recent Activities</span>
                             </div>
 
                             {fetchingOrders ? (
-                                <div className="space-y-4">
-                                    {[1, 2].map(i => <div key={i} className="h-24 bg-[#151020] animate-pulse rounded"></div>)}
+                                <div className="space-y-6">
+                                    {[1, 2].map(i => <div key={i} className="h-24 bg-bg-soft/10 animate-pulse mrucha-bubbly"></div>)}
                                 </div>
                             ) : orders.length > 0 ? (
                                 <div className="space-y-6">
@@ -145,31 +145,31 @@ export default function AccountPage() {
                                             initial={{ opacity: 0, x: -20 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: idx * 0.05 }}
-                                            className="bg-background border border-primary/10 p-10 flex flex-col md:flex-row justify-between items-center gap-8 group hover:border-primary/40 rounded-[8px] transition-all shadow-sm"
+                                            className="bg-white border border-primary/5 p-10 flex flex-col md:flex-row justify-between items-center gap-8 group hover:shadow-lg mrucha-bubbly transition-all shadow-sm"
                                         >
                                             <div className="flex items-center gap-10">
-                                                <div className="w-20 h-20 bg-background flex items-center justify-center text-primary italic font-black text-2xl border border-primary/20 group-hover:border-primary transition-all">
-                                                    #{idx + 1}
+                                                <div className="w-16 h-16 bg-bg-soft/10 rounded-full flex items-center justify-center text-primary/40 font-heading italic text-xl border border-primary/5 group-hover:border-primary/20 transition-all">
+                                                    {idx + 1}
                                                 </div>
                                                 <div>
-                                                    <p className="text-foreground font-black italic tracking-tighter uppercase text-xl mb-1">Order {order._id.slice(-6)}</p>
-                                                    <p className="text-xs text-secondary uppercase tracking-[0.2em] font-bold">Placed on {new Date(order.createdAt).toLocaleDateString()}</p>
+                                                    <p className="text-primary font-heading text-xl mb-1 italic">Order {order._id.slice(-6)}</p>
+                                                    <p className="text-[10px] text-primary/40 uppercase tracking-[0.2em] font-bold">Placed on {new Date(order.createdAt).toLocaleDateString()}</p>
                                                 </div>
                                             </div>
                                             <div className="text-center md:text-right">
-                                                <p className="text-3xl font-black text-foreground italic tracking-tighter mb-1">₹{order.totalAmount}</p>
-                                                <p className="text-xs text-primary uppercase tracking-[0.3em] font-black italic">{order.status || 'Delivered'}</p>
+                                                <p className="text-3xl font-heading text-primary mb-1 italic">₹{order.totalAmount}</p>
+                                                <p className="text-[9px] text-primary/40 uppercase tracking-[0.3em] font-bold">{order.status || 'Delivered'}</p>
                                             </div>
-                                            <Link href={`/account/orders/${order._id}`} className="p-5 border border-primary/10 text-secondary hover:text-primary hover:bg-primary/5 transition-all">
-                                                <ChevronRight size={24} />
+                                            <Link href={`/account/orders/${order._id}`} className="p-4 bg-bg-soft/10 text-primary/30 hover:text-primary hover:bg-bg-soft/30 transition-all rounded-full">
+                                                <ChevronRight size={20} />
                                             </Link>
                                         </motion.div>
                                     ))}
                                 </div>
                             ) : (
-                                <div className="bg-[#151020] p-20 text-center border border-white/5">
-                                    <p className="text-[#C7C7D1] text-[10px] uppercase tracking-[0.5em] font-black mb-8 italic opacity-40">No orders found.</p>
-                                    <Link href="/shop" className="text-white text-xs font-black uppercase tracking-[0.3em] border-b border-[#FF2E93] pb-2 italic hover:text-[#FF2E93] transition-all">
+                                <div className="bg-bg-soft/5 p-20 text-center border border-primary/5 mrucha-bubbly">
+                                    <p className="text-primary/30 text-[10px] uppercase tracking-[0.4em] font-bold mb-8 italic">No orders found.</p>
+                                    <Link href="/shop" className="text-primary text-[10px] font-bold uppercase tracking-[0.2em] border-b border-primary/20 pb-1 hover:border-primary transition-all">
                                         Start Your Ritual
                                     </Link>
                                 </div>
@@ -177,71 +177,70 @@ export default function AccountPage() {
                         </div>
                     </div>
 
-                    {/* Sidebar: Profile & Cart Shortcut */}
+                    {/* Sidebar: Profile */}
                     <aside className="space-y-12">
-                        {/* Profile Info */}
-                        <div className="bg-[#151020] p-10 border border-white/5 relative overflow-hidden group">
-                            <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#FF2E93]/5 blur-[50px] rounded-full group-hover:bg-[#FF2E93]/20 transition-all"></div>
+                        <div className="bg-white p-12 border border-primary/5 mrucha-bubbly shadow-xl relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-accent-blush/20 blur-[60px] rounded-full group-hover:bg-accent-blush/40 transition-all"></div>
 
-                            <div className="flex justify-between items-center mb-12">
-                                <h3 className="text-sm font-black text-white uppercase tracking-[0.3em] italic shadow-sm">Identity profile.</h3>
+                            <div className="flex justify-between items-center mb-16 relative z-10">
+                                <h3 className="text-[10px] font-bold text-primary/40 uppercase tracking-[0.3em]">Identity profile.</h3>
                                 {!isEditing && (
-                                    <button onClick={() => setIsEditing(true)} className="text-[10px] text-[#00F5D4] font-black uppercase tracking-widest border-b border-[#00F5D4] pb-1 hover:text-white transition-all">Edit</button>
+                                    <button onClick={() => setIsEditing(true)} className="text-[10px] text-primary font-bold uppercase tracking-widest border-b border-primary/20 pb-1 hover:border-primary transition-all">Edit</button>
                                 )}
                             </div>
 
                             {isEditing ? (
                                 <div className="space-y-8 relative z-10">
                                     <div className="space-y-4">
-                                        <label className="text-[9px] uppercase tracking-[0.3em] text-[#7B5CFF] font-black italic">Street Address</label>
+                                        <label className="text-[9px] uppercase tracking-[0.3em] text-primary/40 font-bold ml-1">Street Address</label>
                                         <input
                                             value={profileData.address.street}
                                             onChange={e => setProfileData({ ...profileData, address: { ...profileData.address, street: e.target.value } })}
-                                            className="w-full bg-[#0B0614] border border-white/10 p-4 text-xs text-white outline-none focus:border-[#FF2E93]"
+                                            className="w-full bg-white border border-primary/10 p-4 text-xs text-primary outline-none focus:border-primary mrucha-bubbly transition-all"
                                         />
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="space-y-4">
-                                            <label className="text-[9px] uppercase tracking-[0.3em] text-[#7B5CFF] font-black italic">City</label>
+                                            <label className="text-[9px] uppercase tracking-[0.3em] text-primary/40 font-bold ml-1">City</label>
                                             <input
                                                 value={profileData.address.city}
                                                 onChange={e => setProfileData({ ...profileData, address: { ...profileData.address, city: e.target.value } })}
-                                                className="w-full bg-[#0B0614] border border-white/10 p-4 text-xs text-white outline-none focus:border-[#FF2E93]"
+                                                className="w-full bg-white border border-primary/10 p-4 text-xs text-primary outline-none focus:border-primary mrucha-bubbly transition-all"
                                             />
                                         </div>
                                         <div className="space-y-4">
-                                            <label className="text-[9px] uppercase tracking-[0.3em] text-[#7B5CFF] font-black italic">Phone</label>
+                                            <label className="text-[9px] uppercase tracking-[0.3em] text-primary/40 font-bold ml-1">Phone</label>
                                             <input
                                                 value={profileData.phoneNumber}
                                                 onChange={e => setProfileData({ ...profileData, phoneNumber: e.target.value })}
-                                                className="w-full bg-[#0B0614] border border-white/10 p-4 text-xs text-white outline-none focus:border-[#FF2E93]"
+                                                className="w-full bg-white border border-primary/10 p-4 text-xs text-primary outline-none focus:border-primary mrucha-bubbly transition-all"
                                             />
                                         </div>
                                     </div>
-                                    <div className="flex gap-4 pt-4">
-                                        <button onClick={handleUpdateProfile} disabled={saving} className="flex-grow py-4 bg-[#FF2E93] text-white text-[10px] font-black uppercase tracking-widest">
+                                    <div className="flex gap-4 pt-6">
+                                        <button onClick={handleUpdateProfile} disabled={saving} className="btn-mrucha flex-grow text-xs py-4">
                                             {saving ? 'Saving...' : 'Confirm'}
                                         </button>
-                                        <button onClick={() => setIsEditing(false)} className="px-6 border border-white/10 text-white text-[10px] uppercase font-black tracking-widest">Cancel</button>
+                                        <button onClick={() => setIsEditing(false)} className="px-6 border border-primary/10 text-primary/40 text-[9px] uppercase font-bold tracking-widest mrucha-bubbly hover:text-primary hover:border-primary transition-all">Cancel</button>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="space-y-10">
-                                    <div className="flex gap-4">
-                                        <MapPin className="text-[#7B5CFF]" size={18} />
+                                <div className="space-y-12 relative z-10">
+                                    <div className="flex gap-6">
+                                        <MapPin className="text-primary/20 shrink-0" size={24} />
                                         <div>
-                                            <p className="text-[10px] uppercase tracking-[0.2em] text-[#C7C7D1] opacity-40 font-black mb-1">Base Location</p>
-                                            <p className="text-xs text-white font-bold tracking-widest italic leading-relaxed">
+                                            <p className="text-[9px] uppercase tracking-[0.2em] text-primary/30 font-bold mb-2">Base Location</p>
+                                            <p className="text-sm text-primary font-medium leading-relaxed italic">
                                                 {user.address?.street || 'No street provided'}<br />
                                                 {user.address?.city || 'No city provided'}, {user.address?.country || 'India'}
                                             </p>
                                         </div>
                                     </div>
-                                    <div className="flex gap-4">
-                                        <Clock className="text-[#7B5CFF]" size={18} />
+                                    <div className="flex gap-6">
+                                        <Phone className="text-primary/20 shrink-0" size={24} />
                                         <div>
-                                            <p className="text-[10px] uppercase tracking-[0.2em] text-[#C7C7D1] opacity-40 font-black mb-1">Contact Link</p>
-                                            <p className="text-xs text-white font-bold tracking-widest italic">
+                                            <p className="text-[9px] uppercase tracking-[0.2em] text-primary/30 font-bold mb-2">Contact Link</p>
+                                            <p className="text-sm text-primary font-medium leading-relaxed italic">
                                                 {user.phoneNumber || 'Not provided'}
                                             </p>
                                         </div>
@@ -249,7 +248,6 @@ export default function AccountPage() {
                                 </div>
                             )}
                         </div>
-
                     </aside>
                 </div>
             </div>

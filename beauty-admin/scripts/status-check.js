@@ -1,5 +1,9 @@
 const { execSync } = require('child_process');
 const mongoose = require('mongoose');
+const { loadEnvConfig } = require('@next/env');
+
+const projectDir = process.cwd();
+loadEnvConfig(projectDir);
 
 async function checkStatus() {
     console.log('\x1b[36m%s\x1b[0m', '--- BEAUTY ADMIN COMMAND CENTER CHECK ---');

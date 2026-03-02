@@ -25,43 +25,42 @@ const ProductCard = ({ product, index }) => {
             transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="group"
         >
-            <div className="relative overflow-hidden mb-6 glass-panel border border-white/10 liquid-quad shadow-lg group-hover:shadow-2xl transition-all duration-700">
-                <PlaceholderMedia number={index + 1} aspectRatio="aspect-[4/5]" className="group-hover:scale-110 transition-transform duration-700 brightness-95 group-hover:brightness-105" />
+            <div className="relative overflow-hidden mb-6 bg-bg-soft mrucha-bubbly border border-primary/5 transition-all duration-700">
+                <PlaceholderMedia number={index + 1} aspectRatio="aspect-[4/5]" className="group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-100" />
 
                 {product.discount > 0 && (
-                    <span className="absolute top-4 left-4 bg-primary text-white text-[9px] px-3 py-1 uppercase tracking-widest font-black shadow-lg rounded-full">
-                        DROP SALE
+                    <span className="absolute top-4 left-4 bg-accent-blush text-primary text-[10px] px-3 py-1 uppercase tracking-widest font-bold mrucha-bubbly shadow-sm">
+                        Sale
                     </span>
                 )}
 
                 <button
                     onClick={() => toggleWishlist(product)}
-                    className="absolute top-4 right-4 z-10 w-10 h-10 flex justify-center items-center bg-white/20 backdrop-blur-md rounded-full hover:bg-white/40 transition-colors shadow-lg border border-white/20"
+                    className="absolute top-4 right-4 z-10 w-10 h-10 flex justify-center items-center bg-white/40 backdrop-blur-md rounded-full hover:bg-white/60 transition-colors border border-primary/5"
                 >
-                    <Heart size={18} fill={isSaved ? "var(--primary)" : "transparent"} color={isSaved ? "var(--primary)" : "#ffffff"} className="transition-all" />
+                    <Heart size={18} fill={isSaved ? "var(--primary)" : "transparent"} color={isSaved ? "var(--primary)" : "var(--primary)"} className="transition-all" />
                 </button>
 
                 <button
                     onClick={() => addToCart(product)}
-                    className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[80%] bg-primary text-white py-4 rounded-full opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 uppercase text-[11px] tracking-[0.3em] font-black italic shadow-xl"
+                    className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[85%] bg-accent-blush text-primary py-3 mrucha-bubbly opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 uppercase text-[10px] tracking-[0.2em] font-bold shadow-lg"
                 >
                     Add to Bag
                 </button>
             </div>
 
-            <div className="space-y-2">
-                <div className="space-y-4">
-                    <h3 className="text-xl font-black text-foreground mb-4 group-hover:text-primary transition-all duration-300 tracking-[-0.05em] uppercase italic underline decoration-primary/10 underline-offset-4">{product.name}</h3>
-                    <div className="flex items-center gap-4">
-                        {product.discount > 0 ? (
-                            <>
-                                <span className="text-3xl font-black text-primary tracking-[-0.05em] italic">₹{product.price - product.discount}</span>
-                                <span className="text-lg text-foreground/40 line-through tracking-tight italic">₹{product.price}</span>
-                            </>
-                        ) : (
-                            <span className="text-3xl font-black text-primary tracking-[-0.05em] italic">₹{product.price}</span>
-                        )}
-                    </div>
+            <div className="text-center space-y-1">
+                <p className="text-[10px] uppercase tracking-widest text-primary/40 font-semibold">Mrucha Inspired</p>
+                <h3 className="text-xl font-heading text-primary group-hover:text-primary/70 transition-all duration-300">{product.name}</h3>
+                <div className="flex justify-center items-center gap-3">
+                    {product.discount > 0 ? (
+                        <>
+                            <span className="text-lg font-bold text-primary">₹{product.price - product.discount}</span>
+                            <span className="text-sm text-primary/30 line-through">₹{product.price}</span>
+                        </>
+                    ) : (
+                        <span className="text-lg font-bold text-primary">₹{product.price}</span>
+                    )}
                 </div>
             </div>
         </motion.div>

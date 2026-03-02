@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Minus, Plus, Trash2, ShoppingBag, CheckCircle } from 'lucide-react';
+import { Minus, Plus, Trash2, ShoppingBag, CheckCircle, ArrowRight } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import PlaceholderMedia from '@/components/common/PlaceholderMedia';
@@ -93,19 +93,19 @@ export default function CartPage() {
 
     if (orderStatus === 'success') {
         return (
-            <div className="liquid-silver min-h-screen py-32 text-center flex flex-col items-center justify-center px-6">
+            <div className="bg-background min-h-screen py-32 text-center flex flex-col items-center justify-center px-6">
                 <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="w-24 h-24 bg-primary text-white flex items-center justify-center mb-10 shadow-2xl liquid-quad"
+                    className="w-24 h-24 bg-primary text-white flex items-center justify-center mb-10 shadow-xl mrucha-bubbly"
                 >
-                    <CheckCircle size={48} />
+                    <CheckCircle size={40} />
                 </motion.div>
-                <h1 className="text-5xl md:text-6xl mb-8 uppercase leading-none italic relative z-10">
-                    <span className="coke-typography block">Confirmed.</span>
+                <h1 className="text-5xl md:text-7xl font-heading text-primary mb-8 leading-none italic">
+                    Confirmed.
                 </h1>
-                <p className="diet-typography text-lg md:text-xl uppercase tracking-[0.4em] mb-12 opacity-60 italic italics">The ritual has been accepted.</p>
-                <Link href="/shop" className="chrome-surface px-12 py-5 uppercase text-xs tracking-[0.4em] font-black hover:border-primary transition-all transform hover:scale-105 shadow-xl liquid-quad italic text-foreground">
+                <p className="text-primary/60 text-lg md:text-xl font-normal mb-12 italic">The ritual has been accepted.</p>
+                <Link href="/shop" className="btn-mrucha px-12 py-5 uppercase text-xs tracking-[0.3em] font-bold">
                     CONTINUE EXPLORATION
                 </Link>
             </div>
@@ -117,47 +117,35 @@ export default function CartPage() {
     const remaining = freeGiftThreshold - cartTotal;
 
     return (
-        <div className="liquid-silver min-h-screen py-32 px-6 overflow-hidden">
+        <div className="bg-background min-h-screen py-32 px-6 overflow-hidden text-primary">
             <div className="container-custom">
-                {/* Free Gift Banner */}
-                {cart.length > 0 && (
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="mb-16 chrome-surface border border-white/20 p-8 text-center relative overflow-hidden liquid-quad shadow-2xl"
-                    >
-                        <h2 className="diet-typography text-xs md:text-sm font-bold text-foreground uppercase tracking-widest italic mb-6 leading-tight">
-                            {remaining > 0
-                                ? `Protocol: ₹${remaining.toFixed(2)} remaining for Free Glow Kit`
-                                : "PROTOCOL: FREE GLOW KIT UNLOCKED ✨"}
-                        </h2>
-                        <div className="h-1 w-full max-w-3xl mx-auto bg-white/10 relative rounded-full overflow-hidden">
-                            <motion.div
-                                initial={{ width: 0 }}
-                                animate={{ width: `${progress}%` }}
-                                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-                                className="absolute inset-y-0 left-0 bg-primary shadow-[0_0_20px_rgba(254,0,26,0.6)]"
-                            />
-                        </div>
-                    </motion.div>
-                )}
 
-                <h1 className="text-5xl md:text-7xl mb-20 uppercase leading-none italic relative z-10">
-                    <span className="coke-typography block">Your Haul.</span>
-                </h1>
+                <div className="mb-20 pt-20">
+                    <motion.span
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="text-xs md:text-sm uppercase tracking-[0.4em] text-primary/60 mb-6 block font-semibold"
+                    >
+                        Your Selection
+                    </motion.span>
+                    <h1 className="text-5xl md:text-7xl font-heading text-primary mb-2 leading-none italic">
+                        Your <span className="italic">Bag.</span>
+                    </h1>
+                    <div className="h-[1px] w-24 bg-primary/10"></div>
+                </div>
 
                 {cart.length === 0 ? (
-                    <div className="text-center py-64 bg-background border-4 border-primary/10 shadow-2xl">
-                        <ShoppingBag size={120} className="mx-auto mb-12 text-primary opacity-20" />
-                        <p className="text-4xl md:text-6xl font-black text-foreground mb-16 uppercase tracking-[0.2em] italic">Bag is Empty.</p>
-                        <Link href="/shop" className="inline-block bg-primary text-background px-24 py-10 uppercase text-lg tracking-[0.4em] font-black hover:bg-brand-oliveDark transition-all transform hover:scale-105">
-                            Shop All Now
+                    <div className="text-center py-40 border border-primary/5 mrucha-bubbly bg-bg-soft/10">
+                        <ShoppingBag size={80} className="mx-auto mb-8 text-primary/10" />
+                        <p className="text-3xl font-heading text-primary mb-12 italic">Bag is Empty.</p>
+                        <Link href="/shop" className="btn-mrucha inline-flex items-center gap-4 group">
+                            Shop All <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
                         </Link>
                     </div>
                 ) : (
-                    <div className="max-w-5xl mx-auto flex flex-col gap-16 relative">
+                    <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-16 relative">
                         {/* Cart Items */}
-                        <div className="w-full space-y-12">
+                        <div className="lg:col-span-2 space-y-8">
                             <AnimatePresence>
                                 {cart.map((item) => (
                                     <motion.div
@@ -166,44 +154,43 @@ export default function CartPage() {
                                         initial={{ opacity: 0, x: -20 }}
                                         animate={{ opacity: 1, x: 0 }}
                                         exit={{ opacity: 0, scale: 0.9 }}
-                                        className="flex flex-col md:flex-row items-center gap-12 p-10 chrome-surface border border-white/40 liquid-quad shadow-2xl group transition-all hover:border-primary/60"
+                                        className="flex flex-col md:flex-row items-center gap-8 p-8 bg-white border border-primary/5 mrucha-bubbly shadow-sm group transition-all hover:shadow-md"
                                     >
-                                        <div className="w-48 h-64 flex-shrink-0 relative overflow-hidden liquid-quad border border-white/5 bg-black/20">
-                                            <PlaceholderMedia number={4} aspectRatio="aspect-square" className="w-full h-full object-cover filter brightness-75 group-hover:brightness-100 transition-all duration-700" />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                                        <div className="w-32 h-40 flex-shrink-0 relative overflow-hidden mrucha-bubbly bg-bg-soft/20">
+                                            <PlaceholderMedia number={4} aspectRatio="aspect-square" className="w-full h-full object-cover brightness-95" />
                                         </div>
 
                                         <div className="flex-grow text-center md:text-left">
-                                            <h3 className="coke-typography text-2xl md:text-3xl text-foreground tracking-tight mb-2 italic leading-none">{item.name}</h3>
-                                            <p className="diet-typography text-lg font-bold text-primary italic">₹{(item.price - (item.discount || 0)).toFixed(2)}</p>
+                                            <h3 className="font-heading text-2xl text-primary tracking-tight mb-1 italic">{item.name}</h3>
+                                            <p className="text-base font-bold text-primary italic mb-4">₹{(item.price - (item.discount || 0)).toFixed(2)}</p>
 
-                                            <div className="flex flex-col md:flex-row items-center gap-12">
-                                                <div className="flex items-center border border-white/10 bg-white/5 liquid-quad overflow-hidden shadow-inner">
+                                            <div className="flex flex-col md:flex-row items-center gap-8">
+                                                <div className="flex items-center border border-primary/10 bg-bg-soft/5 mrucha-bubbly overflow-hidden shadow-sm">
                                                     <button
                                                         onClick={() => updateQuantity(item._id, -1)}
-                                                        className="p-5 text-foreground/40 hover:text-primary transition-colors hover:bg-white/5 active:scale-90"
+                                                        className="p-3 text-primary/40 hover:text-primary transition-colors hover:bg-primary/5"
                                                     >
-                                                        <Minus size={20} />
+                                                        <Minus size={16} />
                                                     </button>
-                                                    <span className="w-16 text-center text-xl font-black text-foreground italic">{item.quantity}</span>
+                                                    <span className="w-10 text-center text-sm font-bold text-primary">{item.quantity}</span>
                                                     <button
                                                         onClick={() => updateQuantity(item._id, 1)}
-                                                        className="p-5 text-foreground/40 hover:text-primary transition-colors hover:bg-white/5 active:scale-90"
+                                                        className="p-3 text-primary/40 hover:text-primary transition-colors hover:bg-primary/5"
                                                     >
-                                                        <Plus size={20} />
+                                                        <Plus size={16} />
                                                     </button>
                                                 </div>
                                                 <button
                                                     onClick={() => removeFromCart(item._id)}
-                                                    className="opacity-20 hover:opacity-100 text-foreground transition-all flex items-center gap-4 uppercase text-[10px] tracking-[0.5em] font-black italic group/trash"
+                                                    className="text-primary/30 hover:text-primary transition-all flex items-center gap-2 uppercase text-[9px] tracking-[0.3em] font-bold group/trash"
                                                 >
-                                                    <Trash2 size={20} className="group-hover/trash:scale-125 transition-transform" /> REMOVE RITUAL
+                                                    <Trash2 size={16} className="group-hover/trash:scale-110 transition-transform" /> Remove
                                                 </button>
                                             </div>
                                         </div>
 
-                                        <div className="md:text-right flex-shrink-0">
-                                            <p className="coke-typography text-3xl md:text-4xl text-foreground italic">₹{((item.price - (item.discount || 0)) * item.quantity).toFixed(2)}</p>
+                                        <div className="md:text-right flex-shrink-0 ml-auto">
+                                            <p className="text-2xl font-heading text-primary italic">₹{((item.price - (item.discount || 0)) * item.quantity).toFixed(2)}</p>
                                         </div>
                                     </motion.div>
                                 ))}
@@ -211,52 +198,51 @@ export default function CartPage() {
                         </div>
 
                         {/* Order Summary */}
-                        <div className="w-full mt-12">
-                            <div className="chrome-surface p-12 md:p-16 border border-white/20 overflow-hidden relative liquid-quad">
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 -mr-32 -mt-32"></div>
-                                <h2 className="text-4xl font-black text-foreground uppercase tracking-[-0.05em] mb-16 border-b border-white/10 pb-10 italic">SUMMARY.</h2>
-                                <div className="space-y-8 mb-20">
-                                    <div className="flex justify-between text-base uppercase font-black tracking-[0.2em] text-foreground/40">
-                                        <span>SUBTOTAL</span>
-                                        <span className="text-foreground italic">₹{cartTotal.toFixed(2)}</span>
+                        <div className="lg:col-span-1">
+                            <div className="bg-white p-12 border border-primary/5 mrucha-bubbly shadow-xl sticky top-32">
+                                <h2 className="text-2xl font-heading text-primary mb-12 border-b border-primary/10 pb-6 italic">Summary.</h2>
+                                <div className="space-y-6 mb-12">
+                                    <div className="flex justify-between text-xs uppercase font-bold tracking-[0.2em] text-primary/40">
+                                        <span>Subtotal</span>
+                                        <span className="text-primary italic">₹{cartTotal.toFixed(2)}</span>
                                     </div>
-                                    <div className="flex justify-between text-base uppercase font-black tracking-[0.2em] text-foreground/40">
-                                        <span>RITUAL SHIPPING</span>
-                                        <span className="text-primary italic">COMPLIMENTARY</span>
+                                    <div className="flex justify-between text-xs uppercase font-bold tracking-[0.2em] text-primary/40">
+                                        <span>Ritual Shipping</span>
+                                        <span className="text-primary italic font-bold">Complimentary</span>
                                     </div>
 
                                     {appliedCoupon && (
-                                        <div className="flex justify-between text-base uppercase font-black tracking-[0.2em] text-primary italic">
-                                            <span>PROMOTION ({appliedCoupon.code})</span>
+                                        <div className="flex justify-between text-xs uppercase font-bold tracking-[0.2em] text-primary italic">
+                                            <span>Promotion ({appliedCoupon.code})</span>
                                             <span>-₹{discountAmount.toFixed(2)}</span>
                                         </div>
                                     )}
 
-                                    <div className="pt-10 border-t border-white/10">
-                                        <div className="flex gap-4 mb-6">
+                                    <div className="pt-6 border-t border-primary/5">
+                                        <div className="flex gap-2 mb-4">
                                             <input
                                                 type="text"
                                                 placeholder="PROMO CODE"
                                                 value={couponCode}
                                                 onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                                                className="bg-white/5 border border-white/10 px-6 py-5 text-[10px] font-black tracking-[0.4em] text-foreground outline-none focus:border-primary transition-all flex-grow uppercase italic liquid-quad"
+                                                className="bg-bg-soft/20 border border-primary/10 px-4 py-3 text-[10px] font-bold tracking-[0.2em] text-primary outline-none focus:border-primary transition-all flex-grow uppercase mrucha-bubbly"
                                             />
                                             <button
                                                 onClick={handleApplyCoupon}
                                                 disabled={isValidating || !couponCode}
-                                                className="bg-foreground text-background px-8 text-[10px] font-black uppercase tracking-[0.4em] hover:bg-primary hover:text-white transition-all disabled:opacity-50 liquid-quad italic"
+                                                className="bg-primary text-white px-6 py-3 min-w-[80px] text-[10px] font-bold uppercase tracking-[0.1em] hover:bg-primary/80 border border-primary transition-all disabled:opacity-50 mrucha-bubbly flex-shrink-0"
                                             >
-                                                {isValidating ? '...' : 'VERIFY'}
+                                                {isValidating ? '...' : 'Verify'}
                                             </button>
                                         </div>
-                                        {couponError && <p className="text-[10px] text-primary font-black uppercase tracking-widest italic">{couponError}</p>}
-                                        {appliedCoupon && <p className="text-[10px] text-primary font-black uppercase tracking-widest italic leading-relaxed">Protocol Verified: {appliedCoupon.discountValue}{appliedCoupon.discountType === 'percentage' ? '%' : '₹'} Deduction.</p>}
+                                        {couponError && <p className="text-[10px] text-primary font-bold uppercase tracking-widest italic">{couponError}</p>}
+                                        {appliedCoupon && <p className="text-[10px] text-primary font-bold uppercase tracking-widest italic leading-relaxed">Protocol Verified: {appliedCoupon.discountValue}{appliedCoupon.discountType === 'percentage' ? '%' : '₹'} Deduction.</p>}
                                     </div>
 
-                                    <div className="pt-10 border-t border-white/20">
+                                    <div className="pt-6 border-t border-primary/10">
                                         <div className="flex justify-between items-baseline mb-8">
-                                            <span className="diet-typography text-xl font-bold text-foreground uppercase tracking-widest italic">Total</span>
-                                            <span className="coke-typography text-4xl text-primary italic">₹{finalTotal.toFixed(2)}</span>
+                                            <span className="text-sm font-bold text-primary/40 uppercase tracking-widest">Total</span>
+                                            <span className="text-4xl font-heading text-primary italic">₹{finalTotal.toFixed(2)}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -265,22 +251,19 @@ export default function CartPage() {
                                     <button
                                         onClick={handlePlaceOrder}
                                         disabled={orderStatus === 'processing'}
-                                        className={`w-full py-10 px-12 uppercase text-xl md:text-2xl tracking-[0.5em] font-black transition-all transform italic shadow-3xl liquid-quad ${orderStatus === 'processing'
-                                            ? 'bg-white/5 text-foreground/20 cursor-not-allowed'
-                                            : 'bg-primary text-white hover:bg-black hover:scale-[1.05] active:scale-95'
-                                            }`}
+                                        className="btn-mrucha w-full flex items-center justify-center disabled:opacity-50"
                                     >
-                                        {orderStatus === 'processing' ? 'TRANSMITTING...' : 'SECURE ORDER'}
+                                        {orderStatus === 'processing' ? 'TRANSMITTING...' : 'Place Order'}
                                     </button>
                                 ) : (
                                     <Link
                                         href="/login?redirect=/cart"
-                                        className="w-full py-10 px-12 uppercase text-xl md:text-2xl tracking-[0.5em] text-center font-black transition-all transform italic bg-black text-white hover:bg-primary hover:scale-[1.05] block shadow-3xl liquid-quad"
+                                        className="btn-mrucha w-full text-center block text-xs"
                                     >
-                                        LOGIN TO SECURE
+                                        Login to Checkout
                                     </Link>
                                 )}
-                                <p className="mt-12 text-[9px] text-center text-foreground/30 uppercase tracking-[0.4em] leading-relaxed font-black italic">
+                                <p className="mt-8 text-[9px] text-center text-primary/20 uppercase tracking-[0.3em] font-bold">
                                     Secure checkout protocol active. <br /> Membership required for ritual.
                                 </p>
                             </div>

@@ -1,5 +1,9 @@
 const { execSync } = require('child_process');
 const mongoose = require('mongoose');
+const { loadEnvConfig } = require('@next/env');
+
+const projectDir = process.cwd();
+loadEnvConfig(projectDir);
 
 async function checkStatus() {
     console.log('\x1b[36m%s\x1b[0m', '--- BEAUTY APP SYSTEM CHECK ---');
@@ -11,6 +15,7 @@ async function checkStatus() {
     // 2. Check MongoDB
     console.log('\x1b[33m%s\x1b[0m', 'Checking Databases...');
     const MONGODB_URI = process.env.MONGODB_URI;
+    console.log(`DEBUG: projectDir=${projectDir}, MONGODB_URI=${MONGODB_URI ? 'FOUND' : 'NOT FOUND'}`);
 
     try {
         const conn = await mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 });

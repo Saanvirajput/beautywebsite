@@ -1,42 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #d1d5db;
-  /* Base silver */
-  --metallic-silver: linear-gradient(135deg,
-      #ffffff 0%,
-      #e2e8f0 10%,
-      #93b3e0 25%,
-      #f8fafc 40%,
-      #cbd5e1 50%,
-      #f1f5f9 65%,
-      #f29ed8 80%,
-      #ffffff 100%);
-  --metallic-reflection: linear-gradient(90deg,
-      transparent 0%,
-      rgba(255, 255, 255, 0.8) 50%,
-      transparent 100%);
-
-  --foreground: #7f1414;
-  /* Dark Gray for contrast */
-  --primary: #73222a;
-  /* Coke Red */
-  --secondary: #4b5563;
+  --background: #dde4f0;
+  --foreground: #7B1113;
+  /* Mrucha Maroon */
+  --primary: #7B1113;
+  --primary-light: #a83234;
   --accent: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.4);
-  --glass-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.1);
+  --accent-blush: #e8c8d8;
+  --bg-soft: #f0edf4;
+  --secondary: #4b5563;
+
+  --font-heading: 'Asul', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow: 0 10px 40px 0 rgba(123, 17, 19, 0.08);
 }
 
 body {
-  background: var(--metallic-silver);
+  background-color: #d8e0ee;
+  background-image:
+    radial-gradient(ellipse 55% 75% at 105% 85%, rgba(232, 90, 170, 0.95) 0%, rgba(218, 70, 155, 0.55) 40%, transparent 68%),
+    radial-gradient(ellipse 58% 70% at -5% 25%, rgba(135, 165, 212, 0.90) 0%, rgba(115, 150, 208, 0.50) 45%, transparent 68%),
+    radial-gradient(ellipse 80% 55% at 42% 38%, rgba(255, 255, 255, 0.98) 0%, rgba(238, 242, 255, 0.65) 35%, transparent 68%),
+    radial-gradient(ellipse 38% 35% at 88% 8%, rgba(175, 200, 238, 0.60) 0%, transparent 58%);
   background-attachment: fixed;
+  animation: dietCokePulse 14s ease-in-out infinite alternate;
   color: var(--foreground);
-  font-family: var(--font-brand-sans), sans-serif;
+  font-family: var(--font-body), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+  cursor: auto !important;
 }
 
+html {
+  cursor: auto !important;
+}
+
+@keyframes dietCokePulse {
+  0% {
+    background-image:
+      radial-gradient(ellipse 55% 75% at 105% 85%, rgba(232, 90, 170, 0.95) 0%, rgba(218, 70, 155, 0.55) 40%, transparent 68%),
+      radial-gradient(ellipse 58% 70% at -5% 25%, rgba(135, 165, 212, 0.90) 0%, rgba(115, 150, 208, 0.50) 45%, transparent 68%),
+      radial-gradient(ellipse 80% 55% at 42% 38%, rgba(255, 255, 255, 0.98) 0%, rgba(238, 242, 255, 0.65) 35%, transparent 68%),
+      radial-gradient(ellipse 38% 35% at 88% 8%, rgba(175, 200, 238, 0.60) 0%, transparent 58%);
+  }
+
+  50% {
+    background-image:
+      radial-gradient(ellipse 60% 70% at 100% 90%, rgba(235, 95, 172, 0.92) 0%, rgba(220, 72, 158, 0.52) 40%, transparent 68%),
+      radial-gradient(ellipse 55% 65% at 0% 30%, rgba(128, 160, 210, 0.88) 0%, rgba(110, 145, 206, 0.48) 45%, transparent 68%),
+      radial-gradient(ellipse 75% 58% at 46% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(236, 240, 255, 0.62) 35%, transparent 68%),
+      radial-gradient(ellipse 40% 33% at 84% 12%, rgba(178, 202, 240, 0.58) 0%, transparent 58%);
+  }
+
+  100% {
+    background-image:
+      radial-gradient(ellipse 52% 78% at 108% 80%, rgba(228, 85, 168, 0.96) 0%, rgba(215, 68, 152, 0.58) 40%, transparent 68%),
+      radial-gradient(ellipse 62% 68% at -8% 20%, rgba(142, 170, 215, 0.92) 0%, rgba(120, 155, 211, 0.52) 45%, transparent 68%),
+      radial-gradient(ellipse 82% 52% at 40% 35%, rgba(255, 255, 255, 0.99) 0%, rgba(240, 243, 255, 0.68) 35%, transparent 68%),
+      radial-gradient(ellipse 36% 37% at 90% 6%, rgba(172, 198, 236, 0.62) 0%, transparent 58%);
+  }
+}
+
+/* Grain overlay */
 body::before {
   content: "";
   position: fixed;
@@ -45,70 +81,67 @@ body::before {
   width: 100%;
   height: 100%;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.05;
+  opacity: 0.03;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-brand-sans), sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-heading), serif;
+  letter-spacing: -0.02em;
 }
 
+/* Glass card — matches storefront chrome-surface */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.70);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(123, 17, 19, 0.06);
+}
+
+.chrome-surface {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), 0 10px 30px rgba(123, 17, 19, 0.05);
+}
+
+.liquid-quad {
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+/* Admin nav active indicator */
+.nav-active {
+  background: rgba(123, 17, 19, 0.06);
+  color: #7B1113;
+  border-left-color: #7B1113;
+}
+
+/* Coke-style typography kept for headings */
 .coke-typography {
-  font-family: var(--font-brand-sans), sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.05em;
+  font-family: var(--font-heading), serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
 .diet-typography {
-  font-family: var(--font-brand-serif), serif;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
-/* Chrome/Metallic Utilities */
-.liquid-silver {
-  background: var(--metallic-silver);
-  position: relative;
-  overflow: hidden;
-}
-
-.liquid-quad {
-  border-radius: 12px;
-  /* Simpler for admin */
-  transition: all 0.3s ease;
-}
-
-.chrome-surface {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
-  border: 1px solid rgba(255, 255, 255, 1);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), 0 10px 30px rgba(0, 0, 0, 0.05);
-}
-
-.glass-panel {
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 1);
-  backdrop-filter: blur(20px);
-}
-
-/* Custom Selection Color */
 ::selection {
   background: var(--primary);
   color: #FFFFFF;
 }
 
-/* Smooth Transitions */
 * {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 200ms;
 }

@@ -1,44 +1,136 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0f172a;
-  /* Dark gunmetal base */
-  /* Professional Dark Chrome / Gunmetal Silver */
+  --background: #dde4f0;
+  --foreground: #7B1113;
+  /* Mrucha Maroon */
+  --primary: #7B1113;
+  --accent-blush: #e8c8d8;
+  --bg-soft: #f0edf4;
+
+  --font-heading: 'Asul', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  /* Mrucha's Bubbly Radius */
+  --radius-pill: 9999px;
+
+  /* Retaining Metallic Materials as accents */
   --metallic-silver: linear-gradient(135deg,
       #f8fafc 0%,
-      #94a3b8 10%,
+      #93b5e4 10%,
       #f8fafc 20%,
       #8496b2 35%,
       #8aa0c0 50%,
       #8f9ebf 65%,
       #94a3b8 80%,
-      #ffffff 90%,
+      #ec87a7 90%,
       #475569 100%);
   --metallic-reflection: linear-gradient(90deg,
       transparent 0%,
       rgba(255, 255, 255, 0.95) 50%,
       transparent 100%);
-
-  --foreground: #73222a;
-  /* Coke Red for global typography */
-  --primary: #73222a;
-  /* Coke Red */
-  --secondary: #94a3b8;
-  /* Silver/Slate for contrast */
-  --accent: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.4);
-  --glass-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.1);
 }
 
 body {
-  background: var(--metallic-silver);
+  background-color: #d8e0ee;
+  background-image:
+    /* Vivid hot-pink — right side */
+    radial-gradient(ellipse 55% 75% at 105% 85%, rgba(232, 90, 170, 0.95) 0%, rgba(218, 70, 155, 0.55) 40%, transparent 68%),
+    /* Steel-blue — left side */
+    radial-gradient(ellipse 58% 70% at -5% 25%, rgba(135, 165, 212, 0.90) 0%, rgba(115, 150, 208, 0.50) 45%, transparent 68%),
+    /* Bright silver-white diagonal centre */
+    radial-gradient(ellipse 80% 55% at 42% 38%, rgba(255, 255, 255, 0.98) 0%, rgba(238, 242, 255, 0.65) 35%, transparent 68%),
+    /* Upper-right periwinkle accent */
+    radial-gradient(ellipse 38% 35% at 88% 8%, rgba(175, 200, 238, 0.60) 0%, transparent 58%);
   background-attachment: fixed;
-  position: relative;
+  animation: dietCokePulse 14s ease-in-out infinite alternate;
   color: var(--foreground);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+  cursor: auto !important;
+}
+
+html {
+  cursor: auto !important;
+}
+
+/* ── Diagonal metallic shine sweep ─── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(115deg,
+      transparent 15%,
+      rgba(255, 255, 255, 0.18) 38%,
+      rgba(255, 255, 255, 0.72) 50%,
+      rgba(255, 255, 255, 0.18) 62%,
+      transparent 85%);
+  background-size: 300% 100%;
+  animation: shineSwipe 7s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes shineSwipe {
+  0% {
+    background-position: -150% 0;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    background-position: 150% 0;
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0;
+  }
+
+  100% {
+    background-position: 300% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes dietCokePulse {
+  0% {
+    background-image:
+      radial-gradient(ellipse 55% 75% at 105% 85%, rgba(232, 90, 170, 0.95) 0%, rgba(218, 70, 155, 0.55) 40%, transparent 68%),
+      radial-gradient(ellipse 58% 70% at -5% 25%, rgba(135, 165, 212, 0.90) 0%, rgba(115, 150, 208, 0.50) 45%, transparent 68%),
+      radial-gradient(ellipse 80% 55% at 42% 38%, rgba(255, 255, 255, 0.98) 0%, rgba(238, 242, 255, 0.65) 35%, transparent 68%),
+      radial-gradient(ellipse 38% 35% at 88% 8%, rgba(175, 200, 238, 0.60) 0%, transparent 58%);
+  }
+
+  50% {
+    background-image:
+      radial-gradient(ellipse 60% 70% at 100% 90%, rgba(235, 95, 172, 0.92) 0%, rgba(220, 72, 158, 0.52) 40%, transparent 68%),
+      radial-gradient(ellipse 55% 65% at 0% 30%, rgba(128, 160, 210, 0.88) 0%, rgba(110, 145, 206, 0.48) 45%, transparent 68%),
+      radial-gradient(ellipse 75% 58% at 46% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(236, 240, 255, 0.62) 35%, transparent 68%),
+      radial-gradient(ellipse 40% 33% at 84% 12%, rgba(178, 202, 240, 0.58) 0%, transparent 58%);
+  }
+
+  100% {
+    background-image:
+      radial-gradient(ellipse 52% 78% at 108% 80%, rgba(228, 85, 168, 0.96) 0%, rgba(215, 68, 152, 0.58) 40%, transparent 68%),
+      radial-gradient(ellipse 62% 68% at -8% 20%, rgba(142, 170, 215, 0.92) 0%, rgba(120, 155, 211, 0.52) 45%, transparent 68%),
+      radial-gradient(ellipse 82% 52% at 40% 35%, rgba(255, 255, 255, 0.99) 0%, rgba(240, 243, 255, 0.68) 35%, transparent 68%),
+      radial-gradient(ellipse 36% 37% at 90% 6%, rgba(172, 198, 236, 0.62) 0%, transparent 58%);
+  }
+}
+
+.bg-metallic {
+  background: var(--metallic-silver);
+  background-attachment: fixed;
 }
 
 body::before {
@@ -58,25 +150,30 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-brand-sans), sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
-}
-
-.coke-typography {
-  font-family: var(--font-brand-sans), sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.05em;
-  text-transform: uppercase;
-}
-
-.diet-typography {
-  font-family: var(--font-brand-serif), serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.mrucha-bubbly {
+  border-radius: var(--radius-lg);
+}
+
+.btn-mrucha {
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 2rem;
+  transition: all 0.3s ease;
+}
+
+.btn-mrucha:hover {
+  background: var(--accent-blush);
+  border-color: var(--accent-blush);
 }
 
 /* Custom Selection Color */
@@ -87,9 +184,9 @@ h4 {
 
 /* Smooth Transitions */
 * {
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition-duration: 200ms;
 }
 
 /* Layout Utilities */
@@ -102,80 +199,6 @@ h4 {
 }
 
 /* Animation Utilities using Tailwind */
-/* Liquid Silver Utilities */
-.liquid-silver {
-  background: var(--metallic-silver);
-  position: relative;
-  overflow: hidden;
-}
-
-.liquid-silver::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--metallic-reflection);
-  opacity: 0.1;
-  pointer-events: none;
-  animation: chromeShine 10s infinite linear;
-}
-
-@keyframes chromeShine {
-  0% {
-    transform: translateX(-100%) skewX(-15deg);
-  }
-
-  100% {
-    transform: translateX(200%) skewX(-15deg);
-  }
-}
-
-@keyframes liquidMove {
-  0% {
-    transform: translate(-10%, -10%) rotate(0deg);
-  }
-
-  100% {
-    transform: translate(10%, 10%) rotate(10deg);
-  }
-}
-
-/* Liquid Quadrilateral Shape */
-.liquid-quad {
-  border-radius: 15% 25% 10% 20% / 20% 15% 25% 10%;
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid var(--glass-border);
-}
-
-.liquid-quad:hover {
-  border-radius: 25% 15% 20% 10% / 15% 20% 10% 25%;
-  transform: scale(1.02);
-}
-
-.droplet-shape {
-  border-radius: 40% 60% 70% 30% / 50% 30% 70% 50%;
-  transition: border-radius 1s ease-in-out;
-}
-
-.droplet-shape:hover {
-  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-}
-
-/* Glassmorphism Refined */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-}
-
-.chrome-surface {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 1), 0 20px 50px rgba(0, 0, 0, 0.15);
-}
-
 /* Section Blending Mask */
 .mask-blend-top {
   mask-image: linear-gradient(to bottom, transparent, black 20%);
@@ -202,5 +225,180 @@ h4 {
   100% {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+/* ════════════════════════════════════════════
+   AURORA BACKGROUND BLOBS
+   Aceternity-style animated aurora effect
+   matching the Diet Coke blue-silver-pink palette.
+   ════════════════════════════════════════════ */
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* Steel-blue — upper-left, large slow drift */
+.aurora-blue {
+  width: 70vw;
+  height: 65vh;
+  top: -15%;
+  left: -15%;
+  background: radial-gradient(ellipse, rgba(100, 150, 220, 0.75) 0%, rgba(130, 170, 235, 0.40) 55%, transparent 80%);
+  animation: auroraBlue 18s ease-in-out infinite alternate;
+}
+
+/* Hot-pink / magenta — lower-right */
+.aurora-pink {
+  width: 65vw;
+  height: 70vh;
+  bottom: -20%;
+  right: -15%;
+  background: radial-gradient(ellipse, rgba(225, 75, 160, 0.80) 0%, rgba(215, 90, 170, 0.40) 50%, transparent 78%);
+  animation: auroraPink 22s ease-in-out infinite alternate;
+}
+
+/* Soft lavender — upper-right */
+.aurora-lavender {
+  width: 50vw;
+  height: 55vh;
+  top: -10%;
+  right: -10%;
+  background: radial-gradient(ellipse, rgba(175, 155, 230, 0.55) 0%, rgba(190, 170, 240, 0.25) 55%, transparent 80%);
+  animation: auroraLavender 25s ease-in-out infinite alternate;
+}
+
+/* Silver-white streak — centre highlight */
+.aurora-silver {
+  width: 80vw;
+  height: 50vh;
+  top: 20%;
+  left: 10%;
+  background: radial-gradient(ellipse 100% 60%, rgba(245, 248, 255, 0.90) 0%, rgba(220, 235, 255, 0.50) 40%, transparent 75%);
+  animation: auroraSilver 20s ease-in-out infinite alternate;
+}
+
+/* Teal-blue accent — lower-left */
+.aurora-teal {
+  width: 45vw;
+  height: 50vh;
+  bottom: -10%;
+  left: -10%;
+  background: radial-gradient(ellipse, rgba(80, 160, 210, 0.55) 0%, rgba(100, 180, 225, 0.25) 55%, transparent 78%);
+  animation: auroraTeal 28s ease-in-out infinite alternate;
+}
+
+/* ── Individual aurora paths ── */
+
+@keyframes auroraBlue {
+  0% {
+    transform: translate(0%, 0%) scale(1.0) rotate(0deg);
+    opacity: 0.80;
+  }
+
+  30% {
+    transform: translate(8%, 12%) scale(1.15) rotate(15deg);
+    opacity: 0.70;
+  }
+
+  60% {
+    transform: translate(-5%, 20%) scale(0.95) rotate(-10deg);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translate(12%, 5%) scale(1.10) rotate(8deg);
+    opacity: 0.75;
+  }
+}
+
+@keyframes auroraPink {
+  0% {
+    transform: translate(0%, 0%) scale(1.0) rotate(0deg);
+    opacity: 0.85;
+  }
+
+  25% {
+    transform: translate(-10%, -8%) scale(1.10) rotate(-12deg);
+    opacity: 0.75;
+  }
+
+  55% {
+    transform: translate(-5%, -18%) scale(1.20) rotate(6deg);
+    opacity: 0.90;
+  }
+
+  100% {
+    transform: translate(-15%, -5%) scale(0.95) rotate(-8deg);
+    opacity: 0.80;
+  }
+}
+
+@keyframes auroraLavender {
+  0% {
+    transform: translate(0%, 0%) scale(1.0) rotate(0deg);
+    opacity: 0.60;
+  }
+
+  40% {
+    transform: translate(-8%, 10%) scale(1.15) rotate(20deg);
+    opacity: 0.50;
+  }
+
+  80% {
+    transform: translate(-15%, 5%) scale(0.90) rotate(-5deg);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate(-5%, 15%) scale(1.05) rotate(10deg);
+    opacity: 0.55;
+  }
+}
+
+@keyframes auroraSilver {
+  0% {
+    transform: translate(0%, 0%) scale(1.0) rotate(0deg);
+    opacity: 0.90;
+  }
+
+  35% {
+    transform: translate(5%, -5%) scale(1.08) rotate(-8deg);
+    opacity: 0.80;
+  }
+
+  70% {
+    transform: translate(-5%, 8%) scale(0.95) rotate(5deg);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translate(8%, 5%) scale(1.05) rotate(-3deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes auroraTeal {
+  0% {
+    transform: translate(0%, 0%) scale(1.0) rotate(0deg);
+    opacity: 0.60;
+  }
+
+  45% {
+    transform: translate(12%, -8%) scale(1.20) rotate(15deg);
+    opacity: 0.50;
+  }
+
+  80% {
+    transform: translate(5%, 10%) scale(0.92) rotate(-10deg);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate(18%, 2%) scale(1.10) rotate(5deg);
+    opacity: 0.55;
   }
 }
